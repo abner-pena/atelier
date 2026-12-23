@@ -994,6 +994,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   grid-column: span 4;
 }
 
+.hex-key.btn-primary {
+  background: var(--invert-bg);
+  color: var(--invert-ink);
+  border-color: var(--invert-bg);
+}
+
+.hex-key:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
 /* ==========================================================================
    Game 2: CHROMA (5x5 2D Gradient Mosaic — I Love Hue / Blendoku)
    ========================================================================== */
@@ -2031,18 +2042,47 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 
 @media (max-width: 640px) {
   .topbar-inner {
-    padding: 0 12px;
-    gap: 8px;
+    height: 48px;
+    padding: 0 8px;
+    gap: 4px;
   }
-  .brand-issue, .icon-btn-label {
+  .brand-btn {
+    gap: 6px;
+    padding: 2px 0;
+  }
+  .brand-mark svg {
+    width: 18px;
+    height: 18px;
+  }
+  .brand-wordmark {
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+  }
+  .brand-issue, .icon-btn-label, .nav-count {
     display: none;
   }
+  .topnav {
+    gap: 2px;
+    padding: 2px;
+  }
   .nav-pill {
-    padding: 6px 10px;
-    font-size: 0.8rem;
+    padding: 4px 7px;
+    font-size: 0.72rem;
+  }
+  .topbar-actions {
+    gap: 4px;
+  }
+  .icon-btn {
+    height: 30px;
+    width: 30px;
+    padding: 0;
   }
   .view-root {
-    padding: 20px 14px 48px;
+    padding: 10px 10px 28px;
+  }
+  .site-footer {
+    padding: 12px 10px;
+    font-size: 0.7rem;
   }
   .games-grid {
     grid-template-columns: 1fr;
@@ -2053,44 +2093,297 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   .stats-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hex-hero, .pigment-compare {
-    grid-template-columns: 1fr;
+
+  /* Compact Game Shell */
+  .game-header {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .game-heading-group h1 {
+    font-size: 1.4rem;
+  }
+  .game-heading-meta {
+    display: none;
+  }
+  .back-btn {
+    padding: 5px 8px;
+    font-size: 0.76rem;
+  }
+  .mode-btn {
+    padding: 4px 9px;
+    font-size: 0.68rem;
+  }
+  .studio-panel {
+    padding: 12px 10px;
+  }
+  .round-bar {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    font-size: 0.68rem;
+    gap: 6px;
+  }
+  .round-dot {
+    width: 16px;
+    height: 5px;
+  }
+  .studio-instruction {
+    font-size: 0.76rem;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+  .swatch-frame-label {
+    font-size: 0.62rem;
+    margin-bottom: 4px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .swatch-frame-label span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .swatch-veiled {
+    padding: 6px;
+    font-size: 0.64rem;
+    line-height: 1.25;
+  }
+
+  /* Hexcode — Side-by-Side Sticky Swatches & Zero-Scroll Board */
+  .hex-hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+    position: sticky;
+    top: 48px;
+    z-index: 12;
+    background: var(--surface);
+    padding: 4px 0;
+  }
+  .hex-swatch-card {
+    padding: 6px;
+  }
+  .hex-swatch-fill {
+    height: 56px;
+    padding: 5px;
+  }
+  .hex-board {
+    gap: 4px;
+    margin-bottom: 10px;
   }
   .hex-row {
-    grid-template-columns: 18px repeat(6, minmax(0, 1fr)) 36px 40px;
+    grid-template-columns: 14px repeat(6, minmax(0, 1fr)) 30px 34px;
     gap: 4px;
   }
+  .hex-channel-label {
+    font-size: 0.56rem !important;
+    white-space: nowrap;
+  }
+  .hex-hash {
+    font-size: 0.9rem;
+  }
   .hex-cell {
-    height: 44px;
-    font-size: 0.98rem;
+    height: 36px;
+    font-size: 0.94rem;
+  }
+  .hex-hint-arrow {
+    font-size: 0.56rem;
+    margin-top: 1px;
   }
   .hex-row-chip {
-    height: 44px;
+    height: 36px;
   }
-  .tube-box-7 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .hex-row-score {
+    font-size: 0.68rem;
   }
-  .recall-picker-layout {
-    grid-template-columns: 1fr;
+  .hex-keyboard {
+    gap: 5px;
   }
-  .recall-summary-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .hex-kb-row {
+    gap: 4px;
+  }
+  .hex-key {
+    height: 38px;
+    font-size: 0.88rem;
+  }
+
+  /* Mixlab — Side-by-Side Sticky Compare, Single-Row 7 Paints & Compact History */
+  .pigment-compare {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+    position: sticky;
+    top: 48px;
+    z-index: 12;
+    background: var(--surface);
+    padding: 4px 0;
+  }
+  .paint-dab-box {
+    padding: 6px;
+  }
+  .paint-swatch-large {
+    height: 62px;
   }
   .mixlab-slots {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .mix-slot {
+    min-height: 66px;
+    padding: 6px 4px;
+    gap: 3px;
+  }
+  .mix-slot-pct {
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+  }
+  .mix-slot-blob {
+    width: 24px;
+    height: 24px;
+  }
+  .tube-box-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    margin: 8px 0 12px;
+  }
+  .tube-pill {
+    padding: 6px 2px;
+    gap: 4px;
+  }
+  .tube-pill-dot {
+    width: 26px;
+    height: 26px;
+  }
+  .tube-pill-label {
+    font-size: 0.58rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .swatch-history {
+    margin-top: 12px;
+    gap: 6px;
   }
   .mixlab-history-row {
-    grid-template-columns: 24px 36px 1fr 40px;
+    grid-template-columns: 20px 28px 1fr 34px;
     gap: 6px;
-    padding: 8px;
+    padding: 6px 8px;
   }
   .mixlab-slot-badges {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
   }
-  .stroke-triptych {
+  .slot-fb {
+    padding: 4px 4px;
+    gap: 3px;
+    font-size: 0.6rem;
+  }
+  .slot-fb-dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  /* Recall — Compact Horizontal Preview & Lock Bar */
+  .recall-flash-card {
+    height: 165px;
+    margin-bottom: 10px;
+  }
+  .recall-picker-layout {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .recall-sv-canvas {
+    aspect-ratio: 320 / 190;
+  }
+  .recall-hue-canvas {
+    margin-top: 8px;
+    height: 28px;
+  }
+  .recall-preview-col {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 4px;
+    align-items: center;
+  }
+  .recall-preview-col .swatch-frame-label {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
+  }
+  .recall-live-preview {
+    min-height: 46px;
+    height: 46px;
+    margin-bottom: 0;
+  }
+  .recall-preview-col .btn-lg {
+    width: auto !important;
+    padding: 0 18px;
+    height: 46px;
+  }
+  .recall-flush-reveal {
+    height: 160px;
+    margin-bottom: 12px;
+  }
+  .recall-summary-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* Swatches — Keep 2x2 Grid so Illusion + All 4 Choices Fit Together */
+  .swatch-hero-card {
+    height: 130px;
+    margin-bottom: 12px;
   }
   .swatch-choice-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .swatch-tile-choice {
+    padding: 6px;
+  }
+  .swatch-tile-color {
+    height: 64px;
+    margin-bottom: 6px;
+  }
+  .albers-stage {
+    margin-bottom: 12px;
+  }
+  .albers-outer {
+    width: 220px;
+    height: 150px;
+  }
+  .albers-inner {
+    width: 68px;
+    height: 68px;
+  }
+  .odd-grid-4x4 {
+    max-width: 310px;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  /* Chroma & Stroke Compact Mobile Fit */
+  .chroma-grid {
+    max-width: 330px;
+    margin-bottom: 12px;
+  }
+  .ink-toolbar {
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .ink-dot-btn {
+    width: 24px;
+    height: 24px;
+  }
+  .sketchpad-wrap {
+    margin-bottom: 10px;
+  }
+  .stroke-triptych {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
   }
 }

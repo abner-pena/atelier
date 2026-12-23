@@ -117,9 +117,9 @@
       const channelLabels =
         '<div class="hex-row" style="margin-bottom:-2px;">' +
           '<span></span>' +
-          '<span class="mono" style="grid-column:span 2; text-align:center; font-size:0.68rem; color:var(--ink-muted);">RED (00–FF)</span>' +
-          '<span class="mono" style="grid-column:span 2; text-align:center; font-size:0.68rem; color:var(--ink-muted);">GREEN (00–FF)</span>' +
-          '<span class="mono" style="grid-column:span 2; text-align:center; font-size:0.68rem; color:var(--ink-muted);">BLUE (00–FF)</span>' +
+          '<span class="mono hex-channel-label" style="grid-column:span 2; text-align:center; font-size:0.68rem; color:var(--ink-muted);">RED (00–FF)</span>' +
+          '<span class="mono hex-channel-label" style="grid-column:span 2; text-align:center; font-size:0.68rem; color:var(--ink-muted);">GREEN (00–FF)</span>' +
+          '<span class="mono hex-channel-label" style="grid-column:span 2; text-align:center; font-size:0.68rem; color:var(--ink-muted);">BLUE (00–FF)</span>' +
           '<span></span><span></span>' +
         '</div>';
 
