@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER — Daily Games for Artists &amp; Designers</title>
+  <meta name="description" content="Six addictive daily color, drawing, painting, and design mini-games built for artists and art &amp; design students." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('atelier_studio_v2');
+        var theme = null;
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.prefs && (parsed.prefs.theme === 'dark' || parsed.prefs.theme === 'light')) {
+            theme = parsed.prefs.theme;
+          }
+        }
+        if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+        if (theme) document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <button class="brand-btn" id="btn-home" aria-label="Atelier Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="2.5" y="2.5" width="23" height="23" />
+              <line x1="2.5" y1="25.5" x2="25.5" y2="2.5" />
+              <circle cx="10" cy="10" r="3.2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">ATELIER</span>
+          <span class="brand-issue" id="header-issue">№ 001</span>
+        </button>
+
+        <nav class="topnav" aria-label="Primary">
+          <button class="nav-pill" data-nav="hub" id="nav-hub">
+            <span class="nav-label">Today</span>
+          </button>
+          <button class="nav-pill" data-nav="ledger" id="nav-ledger">
+            <span class="nav-label">Ledger</span>
+          </button>
+          <button class="nav-pill" data-nav="cabinet" id="nav-cabinet">
+            <span class="nav-label">Trophies</span>
+            <span class="nav-count" id="nav-trophy-count">0</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btn-transfer" title="Transfer Save Code" aria-label="Transfer Save Code">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+              <path d="M8 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-3" />
+              <polyline points="14 3 21 3 21 10" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            <span class="icon-btn-label">Transfer</span>
+          </button>
+          <button class="icon-btn" id="btn-theme" title="Toggle Light / Dark Mode" aria-label="Toggle Light / Dark Mode">
+            <span id="theme-icon-slot"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="view-root" class="view-root" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>ATELIER · Daily Art &amp; Design Studio</span>
+        <span class="footer-sep">/</span>
+        <span>Deterministic daily editions · 100% local &amp; portable</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="modal-dialog"></div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Core Modules -->
+  <script src="js/rng.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/color.js"></script>
+  <script src="js/trophies.js"></script>
+  <script src="js/storage.js"></script>
+
+  <!-- 6 Daily Art & Design Mini-Games -->
+  <script src="js/games/hexcode.js"></script>
+  <script src="js/games/chroma.js"></script>
+  <script src="js/games/mixlab.js"></script>
+  <script src="js/games/stroke.js"></script>
+  <script src="js/games/swatches.js"></script>
+  <script src="js/games/recall.js"></script>
+
+  <!-- App Views -->
+  <script src="js/views/hub.js"></script>
+  <script src="js/views/ledger.js"></script>
+  <script src="js/views/cabinet.js"></script>
+  <script src="js/views/transfer.js"></script>
+
+  <!-- Bootstrap -->
+  <script src="js/main.js"></script>
+</body>
+</html>
